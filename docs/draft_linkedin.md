@@ -1,4 +1,4 @@
-# Draf LinkedIn (untuk pemeriksaan, belum dipublikasikan)
+# Draf LinkedIn 
 
 **Merutekan tiket layanan bank digital dengan klasifikasi intent**
 
