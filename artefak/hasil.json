@@ -1,0 +1,509 @@
+{
+ "catatan": [
+  {
+   "kode": "E1",
+   "pertanyaan": "Seberapa besar pengaruh jumlah data latih?",
+   "ubah": "frac=1.0 -> 0.25",
+   "label_awal": "100% data",
+   "label_baru": "25% data",
+   "awal": {
+    "akurasi": 0.8874748827863362,
+    "precision": 0.897089861276448,
+    "recall": 0.8901301397163479,
+    "macro_f1": 0.8907113902850288,
+    "detik": 11.1
+   },
+   "baru": {
+    "akurasi": 0.7856664434025452,
+    "precision": 0.80000960376335,
+    "recall": 0.7764150487453338,
+    "macro_f1": 0.777972630000189,
+    "detik": 2.2
+   }
+  },
+  {
+   "kode": "E2",
+   "pertanyaan": "Apakah pembobotan TF-IDF lebih baik daripada hitungan mentah?",
+   "ubah": "TfidfVectorizer -> CountVectorizer",
+   "label_awal": "TF-IDF",
+   "label_baru": "Count",
+   "awal": {
+    "akurasi": 0.8874748827863362,
+    "precision": 0.897089861276448,
+    "recall": 0.8901301397163479,
+    "macro_f1": 0.8907113902850288,
+    "detik": 11.1
+   },
+   "baru": {
+    "akurasi": 0.8647019423978567,
+    "precision": 0.8695323479872863,
+    "recall": 0.8714961106209514,
+    "macro_f1": 0.8677088360496366,
+    "detik": 1.5
+   }
+  },
+  {
+   "kode": "E3",
+   "pertanyaan": "Apakah potongan karakter menambah informasi?",
+   "ubah": "+ char_wb (3,5)",
+   "label_awal": "kata",
+   "label_baru": "kata+karakter",
+   "awal": {
+    "akurasi": 0.8874748827863362,
+    "precision": 0.897089861276448,
+    "recall": 0.8901301397163479,
+    "macro_f1": 0.8907113902850288,
+    "detik": 11.1
+   },
+   "baru": {
+    "akurasi": 0.9048894842598795,
+    "precision": 0.9107619253396595,
+    "recall": 0.9066549941358256,
+    "macro_f1": 0.9066735838405856,
+    "detik": 5.2
+   }
+  },
+  {
+   "kode": "E4",
+   "pertanyaan": "Apa akibat regularisasi L2 yang lebih kuat?",
+   "ubah": "C=5.0 -> C=0.1",
+   "label_awal": "C=5",
+   "label_baru": "C=0.1",
+   "awal": {
+    "akurasi": 0.8874748827863362,
+    "precision": 0.897089861276448,
+    "recall": 0.8901301397163479,
+    "macro_f1": 0.8907113902850288,
+    "detik": 11.1
+   },
+   "baru": {
+    "akurasi": 0.6918955123911588,
+    "precision": 0.7228906225864803,
+    "recall": 0.6459215983797476,
+    "macro_f1": 0.6411870333809032,
+    "detik": 2.0
+   }
+  },
+  {
+   "kode": "E5",
+   "pertanyaan": "Apakah hidden layer kecil sudah cukup?",
+   "ubah": "unit=128 -> 32",
+   "label_awal": "128 neuron",
+   "label_baru": "32 neuron",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.8780977896851976,
+    "precision": 0.8821486019392748,
+    "recall": 0.8805579242621773,
+    "macro_f1": 0.8791256542788439,
+    "detik": 9.0,
+    "epoch": 15,
+    "gap": 0.077,
+    "val_loss": 0.45514073967933655,
+    "param": 130573
+   }
+  },
+  {
+   "kode": "E6",
+   "pertanyaan": "Bagaimana pengaruh aktivasi terhadap konvergensi?",
+   "ubah": "relu -> sigmoid",
+   "label_awal": "ReLU",
+   "label_baru": "Sigmoid",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.884125920964501,
+    "precision": 0.8908318650115634,
+    "recall": 0.8857461144422298,
+    "macro_f1": 0.8854296889445917,
+    "detik": 13.1,
+    "epoch": 15,
+    "gap": 0.062,
+    "val_loss": 0.4241879880428314,
+    "param": 522061
+   }
+  },
+  {
+   "kode": "E7",
+   "pertanyaan": "Apakah SGD setara dengan Adam pada learning rate dan epoch sama?",
+   "ubah": "adam -> sgd",
+   "label_awal": "Adam",
+   "label_baru": "SGD",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.034829202947086406,
+    "precision": 0.009955370469791362,
+    "recall": 0.025642047163786295,
+    "macro_f1": 0.010642451485526786,
+    "detik": 9.4,
+    "epoch": 15,
+    "gap": -0.006,
+    "val_loss": 4.331278324127197,
+    "param": 522061
+   }
+  },
+  {
+   "kode": "E8",
+   "pertanyaan": "Apa yang terjadi bila langkah pembaruan terlalu besar?",
+   "ubah": "lr=0.003 -> 0.1",
+   "label_awal": "lr=0.003",
+   "label_baru": "lr=0.1",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.7260549229738781,
+    "precision": 0.7596982174409207,
+    "recall": 0.7218343503651825,
+    "macro_f1": 0.7220193315494076,
+    "detik": 3.9,
+    "epoch": 3,
+    "gap": -0.007,
+    "val_loss": 1.1810933351516724,
+    "param": 522061
+   }
+  },
+  {
+   "kode": "E9",
+   "pertanyaan": "Bagaimana batch besar memengaruhi waktu, gap, dan skor?",
+   "ubah": "batch=64 -> 512",
+   "label_awal": "batch 64",
+   "label_baru": "batch 512",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8939209452222271,
+    "recall": 0.8877035408124173,
+    "macro_f1": 0.8881130785378253,
+    "detik": 4.9,
+    "epoch": 15,
+    "gap": 0.092,
+    "val_loss": 0.44084179401397705,
+    "param": 522061
+   }
+  },
+  {
+   "kode": "E10",
+   "pertanyaan": "Apakah dropout mengurangi gap train-validasi?",
+   "ubah": "dropout=0.3 -> 0.0",
+   "label_awal": "dropout 0.3",
+   "label_baru": "tanpa dropout",
+   "awal": {
+    "akurasi": 0.8861352980576022,
+    "precision": 0.8931216412996713,
+    "recall": 0.8895693896552808,
+    "macro_f1": 0.888829022573877,
+    "detik": 6.9,
+    "epoch": 8,
+    "gap": 0.101,
+    "val_loss": 0.40250760316848755,
+    "param": 522061
+   },
+   "baru": {
+    "akurasi": 0.884125920964501,
+    "precision": 0.8908953646253829,
+    "recall": 0.8881802243513106,
+    "macro_f1": 0.8873723389038786,
+    "detik": 6.8,
+    "epoch": 8,
+    "gap": 0.113,
+    "val_loss": 0.40484923124313354,
+    "param": 522061
+   }
+  },
+  {
+   "kode": "E11",
+   "pertanyaan": "Apakah membaca kalimat dua arah berguna?",
+   "ubah": "Bidirectional -> satu arah",
+   "label_awal": "BiGRU",
+   "label_baru": "GRU",
+   "awal": {
+    "akurasi": 0.8854655056932351,
+    "precision": 0.8900126681247316,
+    "recall": 0.8873476778226809,
+    "macro_f1": 0.8868585338837777,
+    "detik": 24.1,
+    "epoch": 8,
+    "gap": 0.078,
+    "val_loss": 0.4571230411529541,
+    "param": 186349
+   },
+   "baru": {
+    "akurasi": 0.8667113194909578,
+    "precision": 0.8724546025019678,
+    "recall": 0.869744423327678,
+    "macro_f1": 0.868406266668296,
+    "detik": 24.3,
+    "epoch": 9,
+    "gap": 0.064,
+    "val_loss": 0.4858652651309967,
+    "param": 166237
+   }
+  },
+  {
+   "kode": "E12",
+   "pertanyaan": "Apakah frasa yang lebih panjang membantu?",
+   "ubah": "kernel=3 -> 5",
+   "label_awal": "kernel 3",
+   "label_baru": "kernel 5",
+   "awal": {
+    "akurasi": 0.8935030140656397,
+    "precision": 0.9022210240859716,
+    "recall": 0.8967836141562132,
+    "macro_f1": 0.8965276260804655,
+    "detik": 12.5,
+    "epoch": 10,
+    "gap": 0.076,
+    "val_loss": 0.42698588967323303,
+    "param": 180685
+   },
+   "baru": {
+    "akurasi": 0.8961821835231079,
+    "precision": 0.9030062655389364,
+    "recall": 0.8991246496143155,
+    "macro_f1": 0.8978399553016069,
+    "detik": 10.0,
+    "epoch": 8,
+    "gap": 0.071,
+    "val_loss": 0.38381192088127136,
+    "param": 197069
+   }
+  }
+ ],
+ "akhir": {
+  "LogReg TF-IDF": {
+   "akurasi": 0.8827922077922078,
+   "precision": 0.8883250005174743,
+   "recall": 0.8827922077922079,
+   "macro_f1": 0.8829661292553621,
+   "val_f1": 0.8907113902850288,
+   "detik": 11.1,
+   "param": 308077
+  },
+  "MLP": {
+   "akurasi": 0.8925324675324675,
+   "precision": 0.8977611325171589,
+   "recall": 0.8925324675324675,
+   "macro_f1": 0.8927888088538201,
+   "val_f1": 0.888829022573877,
+   "detik": 6.9,
+   "param": 522061
+  },
+  "CNN 1D": {
+   "akurasi": 0.8912337662337663,
+   "precision": 0.8955044612405763,
+   "recall": 0.8912337662337663,
+   "macro_f1": 0.8908684568865125,
+   "val_f1": 0.8965276260804655,
+   "detik": 12.5,
+   "param": 180685
+  },
+  "BiGRU": {
+   "akurasi": 0.8782467532467533,
+   "precision": 0.883103183269499,
+   "recall": 0.878246753246753,
+   "macro_f1": 0.8781839172685452,
+   "val_f1": 0.8868585338837777,
+   "detik": 24.1,
+   "param": 186349
+  }
+ },
+ "operasi": {
+  "cakupan": 0.8344155844155844,
+  "akurasi_otomatis": 0.9634241245136187,
+  "prio_precision": 0.856687898089172,
+  "prio_recall": 0.9607142857142857,
+  "prio_porsi": 0.10194805194805195,
+  "fn": 11,
+  "fp": 45
+ },
+ "terpilih": "CNN 1D",
+ "ambang": 0.8,
+ "ambang_prio": 0.15,
+ "tabel_ambang": [
+  {
+   "ambang": 0.0,
+   "cakupan": 1.0,
+   "akurasi_otomatis": 0.8935030140656397,
+   "ke_manusia": 0
+  },
+  {
+   "ambang": 0.3,
+   "cakupan": 0.9906229068988613,
+   "akurasi_otomatis": 0.8992562542258282,
+   "ke_manusia": 14
+  },
+  {
+   "ambang": 0.5,
+   "cakupan": 0.9464166108506363,
+   "akurasi_otomatis": 0.9221514508138712,
+   "ke_manusia": 80
+  },
+  {
+   "ambang": 0.7,
+   "cakupan": 0.8740790354989953,
+   "akurasi_otomatis": 0.9478927203065134,
+   "ke_manusia": 188
+  },
+  {
+   "ambang": 0.8,
+   "cakupan": 0.8231748158070998,
+   "akurasi_otomatis": 0.9617575264442636,
+   "ke_manusia": 264
+  },
+  {
+   "ambang": 0.9,
+   "cakupan": 0.7635632953784327,
+   "akurasi_otomatis": 0.9771929824561404,
+   "ke_manusia": 353
+  }
+ ],
+ "tabel_prio": [
+  {
+   "ambang": 0.5,
+   "precision": 0.96,
+   "recall": 0.9375,
+   "FP": 5,
+   "FN": 8
+  },
+  {
+   "ambang": 0.3,
+   "precision": 0.9057971014492754,
+   "recall": 0.9765625,
+   "FP": 13,
+   "FN": 3
+  },
+  {
+   "ambang": 0.15,
+   "precision": 0.8141025641025641,
+   "recall": 0.9921875,
+   "FP": 29,
+   "FN": 1
+  },
+  {
+   "ambang": 0.05,
+   "precision": 0.7016574585635359,
+   "recall": 0.9921875,
+   "FP": 54,
+   "FN": 1
+  }
+ ],
+ "skenario": {
+  "triase 1.0 mnt, perbaikan 5 mnt": 11.4,
+  "triase 1.0 mnt, perbaikan 10 mnt": 8.8,
+  "triase 1.5 mnt, perbaikan 5 mnt": 18.3,
+  "triase 1.5 mnt, perbaikan 10 mnt": 15.8
+ },
+ "manual": {
+  "selisih": 8.940696716308594e-08,
+  "loss": 1.3153289556503296,
+  "loss_baru": 0.31765920622023636
+ },
+ "data": {
+  "train": 8454,
+  "val": 1493,
+  "test": 3080,
+  "dup": 31,
+  "bocor": 25,
+  "vocab": 2282
+ },
+ "lemah": {
+  "compromised_card": 0.686,
+  "lost_or_stolen_card": 0.767,
+  "balance_not_updated_after_bank_transfer": 0.771,
+  "why_verify_identity": 0.779,
+  "topping_up_by_card": 0.78,
+  "declined_transfer": 0.795,
+  "transfer_into_account": 0.795,
+  "direct_debit_payment_not_recognised": 0.795
+ },
+ "salah": [
+  [
+   "why_verify_identity",
+   "verify_my_identity",
+   10
+  ],
+  [
+   "unable_to_verify_identity",
+   "why_verify_identity",
+   6
+  ],
+  [
+   "card_arrival",
+   "card_delivery_estimate",
+   5
+  ],
+  [
+   "fiat_currency_support",
+   "exchange_via_app",
+   4
+  ],
+  [
+   "card_payment_not_recognised",
+   "direct_debit_payment_not_recognised",
+   4
+  ],
+  [
+   "beneficiary_not_allowed",
+   "failed_transfer",
+   4
+  ],
+  [
+   "top_up_failed",
+   "top_up_reverted",
+   4
+  ],
+  [
+   "lost_or_stolen_card",
+   "compromised_card",
+   3
+  ]
+ ]
+}
